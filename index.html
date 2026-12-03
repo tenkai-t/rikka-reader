@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>コード リーダー（リッカコード／六角プレートコード）</title>
+<title>リッカコード リーダー（六花コード／六角形版）</title>
 <style>
 body{font-family:sans-serif;margin:16px;line-height:1.6;color:#222;background:#f4f7fb}
 h1{font-size:20px}
@@ -18,12 +18,12 @@ img.sample{width:240px;height:240px}
 </style>
 </head>
 <body>
-<h1>❄ コード リーダー（リッカコード／六角プレートコード）</h1>
+<h1>❄ リッカコード リーダー（六花コード／六角形版）</h1>
 <div class="card">
-<p>📚 <a href="games.html">ゲーム一覧（リッカコード／六角プレートコード）</a>：今まで作ったゲーム19本のコードをまとめました</p>
+<p>📚 <a href="games.html">ゲーム一覧（リッカコード／六角形版）</a>：今まで作ったゲーム19本のコードをまとめました</p>
 </div>
 <div class="card">
-<p>雪の結晶の形をしたコード「リッカコード」と、六角形の結晶の形をしたコード「六角プレートコード」の両方を読み取ります。カメラで写すか、写真を選んでください。斜めから撮っても、多少の汚れや影があっても読めるようになっています。</p>
+<p>雪の結晶の形をしたコード「リッカコード」と、六角形の結晶の形をした「リッカコード（六角形版）」の両方を読み取ります。カメラで写すか、写真を選んでください。斜めから撮っても、多少の汚れや影があっても読めるようになっています。</p>
 <p>
 <button id="camBtn">📷 カメラで読み取る</button>
 <button id="stopBtn" class="sub" style="display:none">カメラを止める</button>
@@ -31,8 +31,8 @@ img.sample{width:240px;height:240px}
 <p><video id="video" playsinline muted style="display:none"></video></p>
 <p id="status">カメラは止まっています</p>
 <p>写真から読み取る：<input type="file" id="file" accept="image/*"></p>
-<p><button id="sampleBtn" class="sub">サンプルコードで試す（リッカコード）</button>
-<button id="hexSampleBtn" class="sub">サンプルコードで試す（六角プレートコード）</button></p>
+<p><button id="sampleBtn" class="sub">サンプルコードで試す（通常版）</button>
+<button id="hexSampleBtn" class="sub">サンプルコードで試す（六角形版）</button></p>
 <p class="small">サンプルはアルケミー・フュージョンのURL入りです。印刷するときは下のサンプル画像を保存・印刷してください。</p>
 </div>
 <div class="card">
@@ -43,7 +43,7 @@ img.sample{width:240px;height:240px}
 仕組み（リッカコード）：雪の結晶の枝分かれ模様は飾りで、情報を担うのは小枝の脇に付く小さな実（丸）の「ある／なし」です。6つの枝に、URLを4つに分けたデータと復元用のデータを2つ入れてあるので、枝が2つまで丸ごと消えても残りからURLを復元できます。URLは https:// の後ろ57文字まで入ります（長いURLにも対応）。カメラで撮るときは、コード全体が画面に入るようにして、なるべく正面に近く写してください。
 </div>
 <div class="card small">
-仕組み（六角プレートコード）：六角形のプレートと結晶を組み合わせた形で、情報を担うのは輪の線の「太さ・長さ」、放射状の短い線、六角形の「大きさ」などです。6つの区画に、URLを4つに分けたデータと復元用のデータを2つ入れてあるので、多少の汚れや消えた部分があっても復元できます。URLは全体で60文字まで（長いものはホスト名の省略と合わせて81文字まで）入ります。
+仕組み（リッカコード（六角形版））：六角形のプレートと結晶を組み合わせた形で、情報を担うのは輪の線の「太さ・長さ」、放射状の短い線、六角形の「大きさ」などです。6つの区画に、URLを4つに分けたデータと復元用のデータを2つ入れてあるので、多少の汚れや消えた部分があっても復元できます。URLは全体で60文字まで（長いものはホスト名の省略と合わせて81文字まで）入ります。
 </div>
 <script>
 // Rikka code (六花コード) decoder — photo-capable version.
