@@ -10,39 +10,63 @@
 <meta name="theme-color" content="#182040">
 <title>リッカコード リーダー（六花コード／六角形版）</title>
 <style>
-body{font-family:sans-serif;margin:16px;line-height:1.6;color:#222;background:#f4f7fb}
-h1{font-size:20px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-button{font-size:16px;padding:10px 18px;border-radius:8px;border:0;background:#3355aa;color:#fff;margin:4px 4px 4px 0}
-button.sub{background:#667}
-#result{font-size:18px;font-weight:bold;word-break:break-all}
-#status{color:#555}
-video{width:100%;max-width:480px;border-radius:12px;background:#000}
-img.sample{width:240px;height:240px}
-.small{color:#666;font-size:13px}
+*{box-sizing:border-box}
+body{font-family:sans-serif;margin:0;line-height:1.6;color:#eef3ff;background:linear-gradient(180deg,#182040,#060818);background-attachment:fixed;padding:20px 16px 34px;min-height:100vh}
+main{max-width:560px;margin:0 auto}
+h1{font-size:20px;text-align:center;margin:2px 0 0}
+.sub{text-align:center;color:#9db8e8;font-size:12.5px;margin:3px 0 12px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+button{display:block;width:100%;font-size:16px;font-weight:bold;padding:15px;border-radius:13px;border:0;background:#2f6bd8;color:#fff;cursor:pointer}
+button.sub,.filelabel{background:rgba(255,255,255,.13);color:#dbe7ff;font-weight:normal}
+.row{display:flex;gap:10px;margin-top:10px}
+.row>*{flex:1}
+.filelabel{display:block;text-align:center;font-size:16px;padding:15px;border-radius:13px;cursor:pointer}
+.gameslink{display:block;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#cfe0ff;text-decoration:none;border-radius:13px;padding:11px;font-size:14px}
+.view{position:relative;border-radius:14px;overflow:hidden;background:#fff}
+.view img.sample{width:100%;display:block}
+.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.corner{position:absolute;width:34px;height:34px;border:5px solid #fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5));z-index:3;pointer-events:none}
+.c1{top:10px;left:10px;border-right:0;border-bottom:0}
+.c2{top:10px;right:10px;border-left:0;border-bottom:0}
+.c3{bottom:10px;left:10px;border-right:0;border-top:0}
+.c4{bottom:10px;right:10px;border-left:0;border-top:0}
+.scan{position:absolute;left:6%;right:6%;top:12%;height:4px;border-radius:2px;background:#60c8ff;box-shadow:0 0 14px #60c8ff;z-index:3;pointer-events:none;animation:scanmove 2.8s ease-in-out infinite alternate}
+@keyframes scanmove{from{top:10%}to{top:88%}}
+#status{text-align:center;color:#60c8ff;font-size:13.5px;margin:11px 0 2px;min-height:1.4em}
+#result{font-size:16.5px;font-weight:bold;word-break:break-all;text-align:center;margin:6px 0 2px}
+#result a{color:#8fd8ff}
+.small{color:#a9bde4;font-size:12.5px;line-height:1.75}
+.cap{color:#cfe0ff;font-size:13.5px;margin-bottom:2px}
 </style>
 </head>
 <body>
-<h1>❄ リッカコード リーダー（六花コード／六角形版）</h1>
+<main>
+<h1>❄ リッカコード リーダー</h1>
+<div class="sub">六花コード／六角形版の両方に対応</div>
+<a class="gameslink" href="games.html">📚 ゲーム一覧（リッカコード／六角形版） ― 19本のコード</a>
 <div class="card">
-<p>📚 <a href="games.html">ゲーム一覧（リッカコード／六角形版）</a>：今まで作ったゲーム19本のコードをまとめました</p>
+<div class="view">
+<video id="video" playsinline muted style="display:none"></video>
+<img class="sample" id="preview" alt="コードのプレビュー">
+<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+<div class="scan"></div>
 </div>
-<div class="card">
-<p>雪の結晶の形をしたコード「リッカコード」と、六角形の結晶の形をした「リッカコード（六角形版）」の両方を読み取ります。カメラで写すか、写真を選んでください。斜めから撮っても、多少の汚れや影があっても読めるようになっています。</p>
-<p>
-<button id="camBtn">📷 カメラで読み取る</button>
-<button id="stopBtn" class="sub" style="display:none">カメラを止める</button>
-</p>
-<p><video id="video" playsinline muted style="display:none"></video></p>
 <p id="status">カメラは止まっています</p>
-<p>写真から読み取る：<input type="file" id="file" accept="image/*"></p>
-<p><button id="sampleBtn" class="sub">サンプルコードで試す（通常版）</button>
-<button id="hexSampleBtn" class="sub">サンプルコードで試す（六角形版）</button></p>
-<p class="small">サンプルはアルケミー・フュージョンのURL入りです。印刷するときは下のサンプル画像を保存・印刷してください。</p>
+<div id="result">まだ読み取っていません</div>
+<p style="margin:12px 0 0"><button id="camBtn">📷 カメラで読み取る</button></p>
+<div class="row">
+<label class="filelabel" for="file">🖼 写真から選ぶ</label>
+<button id="stopBtn" class="sub" style="display:none">カメラを止める</button>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
 </div>
 <div class="card">
-<div id="result">まだ読み取っていません</div>
-<p><img class="sample" id="preview" alt="リッカコードのサンプル"></p>
+<div class="cap">サンプルで試す（タップで読み取り）</div>
+<div class="row" style="margin-top:8px">
+<button id="sampleBtn" class="sub">通常版のサンプル</button>
+<button id="hexSampleBtn" class="sub">六角形版のサンプル</button>
+</div>
+<p class="small" style="margin:10px 0 0">サンプルはアルケミー・フュージョンのURL入りです。印刷するときは、上のプレビューに表示されたサンプル画像を保存・印刷してください。斜めから撮っても、多少の汚れや影があっても読めるようになっています。</p>
 </div>
 <div class="card small">
 仕組み（リッカコード）：雪の結晶の枝分かれ模様は飾りで、情報を担うのは小枝の脇に付く小さな実（丸）の「ある／なし」です。6つの枝に、URLを4つに分けたデータと復元用のデータを2つ入れてあるので、枝が2つまで丸ごと消えても残りからURLを復元できます。URLは https:// の後ろ57文字まで入ります（長いURLにも対応）。カメラで撮るときは、コード全体が画面に入るようにして、なるべく正面に近く写してください。
@@ -50,6 +74,7 @@ img.sample{width:240px;height:240px}
 <div class="card small">
 仕組み（リッカコード（六角形版））：六角形のプレートと結晶を組み合わせた形で、情報を担うのは輪の線の「太さ・長さ」、放射状の短い線、六角形の「大きさ」などです。6つの区画に、URLを4つに分けたデータと復元用のデータを2つ入れてあるので、多少の汚れや消えた部分があっても復元できます。URLは全体で60文字まで（長いものはホスト名の省略と合わせて81文字まで）入ります。
 </div>
+</main>
 <script>
 // Rikka code (六花コード) decoder — photo-capable version.
 // decodeRikka(gray, W, H) -> {url} or {error}
