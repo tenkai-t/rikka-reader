@@ -1,0 +1,20 @@
+{
+ "name": "リッカコード リーダー（六花コード／六角形版）",
+ "short_name": "リッカコード",
+ "start_url": "./index.html",
+ "display": "minimal-ui",
+ "background_color": "#060818",
+ "theme_color": "#182040",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
