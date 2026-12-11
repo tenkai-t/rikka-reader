@@ -3,7 +3,6 @@
 雪の結晶や六角形の結晶の形をした新しいコードの読み取りページです。2種類のコードに対応しています。
 
 - リーダー: https://tenkai-t.github.io/rikka-reader/
-- ゲーム一覧: https://tenkai-t.github.io/rikka-reader/games.html （20本のゲームのコードを両形式で掲載）
 - リッカコード メーカー: https://tenkai-t.github.io/rikka-reader/maker.html （URL入力・QRコード画像からリッカコードを生成してPNG保存）
 - サンプルコード（アルケミー・フュージョンのURL入り）はリーダーページに埋め込み済み。ページ上の画像を保存・印刷してカメラで読み取れます。
 
