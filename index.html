@@ -7,43 +7,67 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#182040">
+<meta name="theme-color" content="#eef6ff">
 <title>リッカコード リーダー（六花コード／六角形版）</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:sans-serif;margin:0;line-height:1.6;color:#eef3ff;background:linear-gradient(180deg,#182040,#060818);background-attachment:fixed;padding:20px 16px 34px;min-height:100vh}
-main{max-width:560px;margin:0 auto}
-h1{font-size:20px;text-align:center;margin:2px 0 0}
-.sub{text-align:center;color:#9db8e8;font-size:12.5px;margin:3px 0 12px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-button{display:block;width:100%;font-size:16px;font-weight:bold;padding:15px;border-radius:13px;border:0;background:#2f6bd8;color:#fff;cursor:pointer}
-button.sub,.filelabel{background:rgba(255,255,255,.13);color:#dbe7ff;font-weight:normal}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#26335e;line-height:1.6;
+background:radial-gradient(circle at 8% 0%, rgba(84,200,255,.38), transparent 52%),
+radial-gradient(circle at 95% 14%, rgba(255,140,200,.34), transparent 50%),
+radial-gradient(circle at 50% 108%, rgba(160,120,255,.30), transparent 58%),
+linear-gradient(180deg,#eef6ff 0%,#f8fbff 45%,#ffffff 100%);
+background-attachment:fixed;min-height:100vh;overflow-x:hidden;padding:30px 18px 36px}
+.flake{position:fixed;color:#c3dcf8;opacity:.6;pointer-events:none;z-index:0}
+.spark{position:fixed;border-radius:50%;background:#fff;pointer-events:none;box-shadow:0 0 10px 3px rgba(255,180,225,.85);z-index:0}
+main{max-width:480px;margin:0 auto;position:relative;z-index:1}
+h1{font-size:27px;text-align:center;margin:2px 0 0;letter-spacing:.05em;font-weight:800;
+background:linear-gradient(90deg,#1d9bf0,#7a5cff 52%,#f24d9d);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#7d8fc0;font-size:13px;margin:7px 0 18px;letter-spacing:.16em}
+.card{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);border-radius:26px;
+padding:16px;margin:14px 0;box-shadow:0 16px 40px rgba(90,110,220,.20),inset 0 1px 0 #fff}
+button{display:block;width:100%;font-size:16.5px;font-weight:800;padding:16px;border-radius:999px;border:0;
+background:linear-gradient(90deg,#2fb9ff,#7a5cff 55%,#ff5ca8);color:#fff;cursor:pointer;
+box-shadow:0 12px 26px rgba(140,100,255,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+button:active,.filelabel:active{opacity:.85}
+button.sub,.filelabel{background:rgba(255,255,255,.75);color:#5a4fd0;font-weight:700;
+border:1.5px solid rgba(150,140,255,.45);box-shadow:none}
 .row{display:flex;gap:10px;margin-top:10px}
 .row>*{flex:1}
-.filelabel{display:block;text-align:center;font-size:16px;padding:15px;border-radius:13px;cursor:pointer}
-.gameslink{display:block;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#cfe0ff;text-decoration:none;border-radius:13px;padding:11px;font-size:14px}
-.view{position:relative;border-radius:14px;overflow:hidden;background:#fff}
+.filelabel{display:block;text-align:center;font-size:16px;padding:15px;border-radius:999px;cursor:pointer}
+.small{color:#7d8fc0;font-size:12.5px;line-height:1.75}
+.cap{color:#4a5a94;font-size:13.5px;margin-bottom:8px;font-weight:700}
+.gameslink{display:block;text-align:center;margin-top:20px;font-size:14.5px;text-decoration:none;font-weight:700;
+background:linear-gradient(90deg,#1d9bf0,#f24d9d);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.view{position:relative;border-radius:18px;overflow:hidden;background:#fff}
 .view img.sample{width:100%;display:block}
 .view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-.corner{position:absolute;width:34px;height:34px;border:5px solid #fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5));z-index:3;pointer-events:none}
-.c1{top:10px;left:10px;border-right:0;border-bottom:0}
-.c2{top:10px;right:10px;border-left:0;border-bottom:0}
-.c3{bottom:10px;left:10px;border-right:0;border-top:0}
-.c4{bottom:10px;right:10px;border-left:0;border-top:0}
-.scan{position:absolute;left:6%;right:6%;top:12%;height:4px;border-radius:2px;background:#60c8ff;box-shadow:0 0 14px #60c8ff;z-index:3;pointer-events:none;animation:scanmove 2.8s ease-in-out infinite alternate}
+.corner{position:absolute;width:34px;height:34px;border:4px solid #ff7fb8;
+filter:drop-shadow(0 0 6px rgba(255,110,190,.55));z-index:3;pointer-events:none}
+.c1{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.c2{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.c3{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.c4{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.scan{position:absolute;left:9%;right:9%;top:12%;height:3px;border-radius:2px;
+background:linear-gradient(90deg,transparent,#3fc6ff,#ff7fb8,transparent);
+box-shadow:0 0 14px rgba(120,200,255,.8);z-index:3;pointer-events:none;
+animation:scanmove 2.8s ease-in-out infinite alternate}
 @keyframes scanmove{from{top:10%}to{top:88%}}
-#status{text-align:center;color:#60c8ff;font-size:13.5px;margin:11px 0 2px;min-height:1.4em}
-#result{font-size:16.5px;font-weight:bold;word-break:break-all;text-align:center;margin:6px 0 2px}
-#result a{color:#8fd8ff}
-.small{color:#a9bde4;font-size:12.5px;line-height:1.75}
-.cap{color:#cfe0ff;font-size:13.5px;margin-bottom:2px}
+#status{text-align:center;color:#7d8fc0;font-size:13.5px;margin:13px 0 2px;min-height:1.4em}
+#result{font-size:16.5px;font-weight:bold;word-break:break-all;text-align:center;margin:6px 0 2px;color:#26335e}
+#result a{color:#7a5cff}
 </style>
 </head>
 <body>
+<svg class="flake" style="top:-28px;left:-22px" width="140" height="140" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><g id="arm"><path d="M50 50 L50 8 M50 22 L40 12 M50 22 L60 12 M50 36 L42 28 M50 36 L58 28"/></g><use href="#arm" transform="rotate(60 50 50)"/><use href="#arm" transform="rotate(120 50 50)"/><use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/></svg>
+<svg class="flake" style="bottom:36px;right:-32px;opacity:.45" width="180" height="180" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><g id="arm2"><path d="M50 50 L50 8 M50 22 L40 12 M50 22 L60 12 M50 36 L42 28 M50 36 L58 28"/></g><use href="#arm2" transform="rotate(60 50 50)"/><use href="#arm2" transform="rotate(120 50 50)"/><use href="#arm2" transform="rotate(180 50 50)"/><use href="#arm2" transform="rotate(240 50 50)"/><use href="#arm2" transform="rotate(300 50 50)"/></svg>
+<div class="spark" style="top:96px;right:40px;width:5px;height:5px"></div>
+<div class="spark" style="top:210px;left:24px;width:4px;height:4px;opacity:.85"></div>
+<div class="spark" style="bottom:180px;right:30px;width:4px;height:4px;opacity:.9"></div>
 <main>
 <h1>リッカコード リーダー</h1>
 <div class="sub">六花コード／六角形版の両方に対応</div>
-<a class="gameslink" href="maker.html">リッカコード メーカー ― URLやQRコードから作る</a>
 <div class="card">
 <div class="view">
 <video id="video" playsinline muted style="display:none"></video>
@@ -60,6 +84,7 @@ button.sub,.filelabel{background:rgba(255,255,255,.13);color:#dbe7ff;font-weight
 </div>
 <input type="file" id="file" accept="image/*" hidden>
 </div>
+<a class="gameslink" href="maker.html">リッカコード メーカー ― URLやQRコードから作る</a>
 </main>
 <script>
 // Rikka code (六花コード) decoder — photo-capable version.
